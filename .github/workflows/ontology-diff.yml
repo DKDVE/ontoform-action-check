@@ -1,0 +1,41 @@
+# An example workflow for the ontoform Action (spec 06). Copy it to .github/workflows/.
+#
+# The Action runs `ontoform check --ddl` on the ontology before `ontoform diff`, so an invalid
+# ontology fails the pull request, and posts the diff as one comment that later pushes update.
+# On a pull request from a fork it posts no comment and writes the diff to the job summary.
+name: Ontology diff
+
+on:
+  pull_request:
+    paths:
+      - ontology.toml
+      - schema.sql
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ontology-diff:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel, macos-15, windows-2025, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.os == 'ubuntu-24.04-arm'
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
+      # Pinned by commit SHA, so `version` is required. This SHA is the commit of the tag v0.1.0;
+      # for a later release, use the commit of its tag and its version.
+      - uses: DKDVE/ontoform@85377cad53520e90b50438ec7e03d7c83ddf14e9 # v0.1.0
+        with:
+          version: 0.1.0
+          ontology: ontology.toml
+          ddl: schema.sql
+      - run: ontoform --version
