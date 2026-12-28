@@ -14,7 +14,7 @@ description = "Part of the ACME property and casualty insurance schema: claims, 
 name = "claim"
 table = "Claim"
 key = ["Claim_Identifier"]
-description = "A request for payment under a policy."
+description = "A request for payment under a policy, also known as an insurance claim."
 
 [[concepts.attributes]]
 name = "status"
