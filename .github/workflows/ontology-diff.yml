@@ -31,11 +31,11 @@ jobs:
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: stable
-      # Pinned by commit SHA, so `version` is required. This SHA is the commit of the tag v0.1.0;
+      # Pinned by commit SHA, so `version` is required. This SHA is the commit of the tag v0.1.1;
       # for a later release, use the commit of its tag and its version.
-      - uses: DKDVE/ontoform@85377cad53520e90b50438ec7e03d7c83ddf14e9 # v0.1.0
+      - uses: DKDVE/ontoform@1dcccd624aa2943b75eb688793d0957f31393f5d # v0.1.1
         with:
-          version: 0.1.0
+          version: 0.1.1
           ontology: ontology.toml
           ddl: schema.sql
       - run: ontoform --version
